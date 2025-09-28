@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Productos</h2>
+
+    <h3>Velas</h3>
+    <ul>
+        {% for vela in velas %}
+            <li>{{ vela.nombre }} - Aroma: {{ vela.aroma }} - Precio: ${{ vela.precio }}</li>
+        {% empty %}
+            <li>No hay velas disponibles.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Difusores</h3>
+    <ul>
+        {% for difusor in difusores %}
+            <li>{{ difusor.nombre }} - Duración: {{ difusor.duracion_horas }} hs - Precio: ${{ difusor.precio }}</li>
+        {% empty %}
+            <li>No hay difusores disponibles.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Home Sprays</h3>
+    <ul>
+        {% for spray in homesprays %}
+            <li>{{ spray.nombre }} - Volumen: {{ spray.volumen_ml }} ml - Precio: ${{ spray.precio }}</li>
+        {% empty %}
+            <li>No hay home sprays disponibles.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
