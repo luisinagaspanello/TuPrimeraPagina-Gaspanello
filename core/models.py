@@ -24,3 +24,4 @@ class HomeSpray(models.Model):
 
     def __str__(self):
         return f"{self.nombre} - Volumen: {self.volumen_ml} ml - Precio: ${self.precio}"
+    
