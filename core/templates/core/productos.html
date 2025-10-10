@@ -1,32 +1,67 @@
-{% extends "base.html" %}
+{% extends "core/index.html" %}
+
+{% block title %}Lista de Productos{% endblock %}
 
 {% block content %}
-    <h2>Productos</h2>
 
-    <h3>Velas</h3>
-    <ul>
-        {% for vela in velas %}
-            <li>{{ vela.nombre }} - Aroma: {{ vela.aroma }} - Precio: ${{ vela.precio }}</li>
-        {% empty %}
-            <li>No hay velas disponibles.</li>
-        {% endfor %}
-    </ul>
+<div class="container py-5">
 
-    <h3>Difusores</h3>
-    <ul>
-        {% for difusor in difusores %}
-            <li>{{ difusor.nombre }} - Duración: {{ difusor.duracion_horas }} hs - Precio: ${{ difusor.precio }}</li>
-        {% empty %}
-            <li>No hay difusores disponibles.</li>
-        {% endfor %}
-    </ul>
+  <!-- Velas -->
+  <h2 class="mb-3 fst-italic">Velas</h2>
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+    {% for vela in velas %}
+      <div class="col">
+        <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          <div class="card-body">
+            <h5 class="card-title">{{ vela.nombre }}</h5>
+            <p class="card-text">Aroma: {{ vela.aroma }}</p>
+            <p class="card-text">Precio: ${{ vela.precio }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay velas registradas.</p>
+    {% endfor %}
+  </div>
 
-    <h3>Home Sprays</h3>
-    <ul>
-        {% for spray in homesprays %}
-            <li>{{ spray.nombre }} - Volumen: {{ spray.volumen_ml }} ml - Precio: ${{ spray.precio }}</li>
-        {% empty %}
-            <li>No hay home sprays disponibles.</li>
-        {% endfor %}
-    </ul>
+  <!-- Difusores -->
+  <h2 class="mb-3 fst-italic">Difusores</h2>
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+    {% for difusor in difusores %}
+      <div class="col">
+        <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          <div class="card-body">
+            <h5 class="card-title">{{ difusor.nombre }}</h5>
+            <p class="card-text">Duración: {{ difusor.duracion_horas }} hs</p>
+            <p class="card-text">Precio: ${{ difusor.precio }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay difusores registrados.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Home Sprays -->
+  <h2 class="mb-3 fst-italic">Home Sprays</h2>
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+    {% for hs in homesprays %}
+      <div class="col">
+        <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          <div class="card-body">
+            <h5 class="card-title">{{ hs.nombre }}</h5>
+            <p class="card-text">Volumen: {{ hs.volumen_ml }} ml</p>
+            <p class="card-text">Precio: ${{ hs.precio }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay home sprays registrados.</p>
+    {% endfor %}
+  </div>
+
+</div>
+
 {% endblock %}
+
+
