@@ -121,3 +121,15 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# LOGIN / LOGOUT CONFIGURATION
+# ------------------------------
+
+# URL a la que se redirige después de iniciar sesión
+LOGIN_REDIRECT_URL = '/'
+
+# URL a la que se redirige después de cerrar sesión
+LOGOUT_REDIRECT_URL = '/'
+
+# URL del login (para decoradores login_required)
+LOGIN_URL = '/core/login/'

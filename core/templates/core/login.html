@@ -8,10 +8,10 @@
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- Navbar (copiado de index.html) -->
+  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #a0522d;">
     <div class="container">
-      <a class="navbar-brand fw-bold fs-1 fst-italic" href="{% url 'index' %}">Tienda de Aromas</a>
+      <a class="navbar-brand fw-bold fs-1 fst-italic" href="{% url 'home' %}">Tienda de Aromas</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -33,6 +33,8 @@
             <form method="post">
               {% csrf_token %}
               {{ form.as_p }}
+              <!-- Redirige siempre a la página de productos después del login -->
+              <input type="hidden" name="next" value="{% url 'productos' %}">
               <button type="submit" class="btn w-100" style="background-color: #a0522d; color: white;">Ingresar</button>
             </form>
           </div>
@@ -41,7 +43,7 @@
     </div>
   </main>
 
-  <!-- Footer (copiado de index.html) -->
+  <!-- Footer -->
   <footer class="text-white text-center py-3 mt-auto shadow-sm" style="background-color: #a0522d;">
     <p class="mb-0 fst-italic">Los aromas tienen alma de recuerdos, los hilos invisibles del tiempo.</p>
   </footer>
