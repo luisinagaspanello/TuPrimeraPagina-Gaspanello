@@ -14,3 +14,5 @@ En la base de datos SQLite se crean los modelos en core/models.py, generando tab
 En la parte de frontend, se desarrollan templates HTML que muestran los productos con sus respectivas imágenes, precios, aromas o duración. Cada producto tiene su propia imagen cargada desde el admin de Django, evitando que se repita la misma imagen en productos distintos. Se implementa un navbar con login, registro y saludo personalizado para usuarios autenticados, y un buscador de productos. Además, se incluye un footer con mensaje personalizado y se garantiza un diseño moderno y responsive con Bootstrap 5.
 
 Finalmente, para publicar cambios se utiliza Git y GitHub: se crean commits con git commit -m "mensaje", se agregan los archivos con git add . y se suben los cambios al repositorio remoto con git push origin nombredelarama. Esto permite mantener un historial de versiones y colaborar de manera segura en el proyecto.
+
+VIDEO: https://drive.google.com/drive/folders/1HmkLtjEo5mUjJ0TJG1mbtKu6tJ9EJg9Q
