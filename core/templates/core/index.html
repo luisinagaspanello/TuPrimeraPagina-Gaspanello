@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% load static %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tienda de Aromas</title>
@@ -16,16 +17,15 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto d-flex align-items-center">
           {% if user.is_authenticated %}
-            <li class="nav-item">
-              <span class="nav-link">Hola, {{ user.username }}!</span>
+            <li class="nav-item d-flex align-items-center">
+              <span class="nav-link mb-0">Hola, {{ user.username }}!</span>
             </li>
-            <li class="nav-item">
-              <!-- Formulario POST para cerrar sesión -->
-              <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            <li class="nav-item d-flex align-items-center ms-2">
+              <form method="post" action="{% url 'logout' %}" class="mb-0">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-link nav-link" style="display:inline; padding:0; margin:0;">
+                <button type="submit" class="btn btn-link nav-link p-0 m-0" style="line-height: 1;">
                   Cerrar sesión
                 </button>
               </form>
@@ -65,14 +65,34 @@
               {% for vela in velas %}
                 {% if not request.GET.q or request.GET.q|lower in vela.nombre|lower %}
                   <div class="mb-2">
-                    <button class="btn w-100 text-start" style="background-color: #fff; border:1px solid #ccc;" 
-                            type="button" data-bs-toggle="collapse" data-bs-target="#vela-{{ vela.id }}">
+                    <button class="btn w-100 text-start"
+                            style="background-color: #fff; border:1px solid #ccc;"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#vela-{{ vela.id }}">
                       {{ vela.nombre }}
                     </button>
+
                     <div class="collapse mt-2" id="vela-{{ vela.id }}">
-                      <div class="p-2" style="background-color: #f0e6d2; border-radius:5px;">
-                        Aroma: {{ vela.aroma }}<br>
-                        Precio: ${{ vela.precio }}
+                      <div class="p-3 d-flex justify-content-between align-items-center"
+                           style="background-color: #f0e6d2; border-radius:8px;">
+                        
+                        <!-- Texto a la izquierda -->
+                        <div>
+                          <p class="mb-1">Aroma: {{ vela.aroma }}</p>
+                          <p class="mb-0">Precio: ${{ vela.precio }}</p>
+                        </div>
+
+                        <!-- Imagen a la derecha -->
+                        {% if vela.imagen %}
+                          <img src="{% static 'velas/velarecipiente.jpg' %}" alt="Vela Recipiente"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% else %}
+                          <img src="{% static 'velas/velamolde.jpg' %}" alt="Vela Molde"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% endif %}
                       </div>
                     </div>
                   </div>
@@ -94,14 +114,34 @@
               {% for difusor in difusores %}
                 {% if not request.GET.q or request.GET.q|lower in difusor.nombre|lower %}
                   <div class="mb-2">
-                    <button class="btn w-100 text-start" style="background-color: #fff; border:1px solid #ccc;" 
-                            type="button" data-bs-toggle="collapse" data-bs-target="#difusor-{{ difusor.id }}">
+                    <button class="btn w-100 text-start"
+                            style="background-color: #fff; border:1px solid #ccc;"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#difusor-{{ difusor.id }}">
                       {{ difusor.nombre }}
                     </button>
+
                     <div class="collapse mt-2" id="difusor-{{ difusor.id }}">
-                      <div class="p-2" style="background-color: #f0e6d2; border-radius:5px;">
-                        Duración: {{ difusor.duracion_horas }} hs<br>
-                        Precio: ${{ difusor.precio }}
+                      <div class="p-3 d-flex justify-content-between align-items-center"
+                           style="background-color: #f0e6d2; border-radius:8px;">
+                        
+                        <!-- Texto a la izquierda -->
+                        <div>
+                          <p class="mb-1">Duración: {{ difusor.duracion_horas }} hs</p>
+                          <p class="mb-0">Precio: ${{ difusor.precio }}</p>
+                        </div>
+
+                        <!-- Imagen a la derecha -->
+                        {% if difusor.imagen %}
+                          <img src="{% static 'difusores/difusor.jpg' %}" alt="{{ difusor.nombre }}"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% else %}
+                          <img src="{% static 'difusores/difusor2.jpeg' %}" alt="Difusor"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% endif %}
                       </div>
                     </div>
                   </div>
@@ -123,14 +163,34 @@
               {% for hs in homesprays %}
                 {% if not request.GET.q or request.GET.q|lower in hs.nombre|lower %}
                   <div class="mb-2">
-                    <button class="btn w-100 text-start" style="background-color: #fff; border:1px solid #ccc;" 
-                            type="button" data-bs-toggle="collapse" data-bs-target="#hs-{{ hs.id }}">
+                    <button class="btn w-100 text-start"
+                            style="background-color: #fff; border:1px solid #ccc;"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#hs-{{ hs.id }}">
                       {{ hs.nombre }}
                     </button>
+
                     <div class="collapse mt-2" id="hs-{{ hs.id }}">
-                      <div class="p-2" style="background-color: #f0e6d2; border-radius:5px;">
-                        Volumen: {{ hs.volumen_ml }} ml<br>
-                        Precio: ${{ hs.precio }}
+                      <div class="p-3 d-flex justify-content-between align-items-center"
+                           style="background-color: #f0e6d2; border-radius:8px;">
+                        
+                        <!-- Texto a la izquierda -->
+                        <div>
+                          <p class="mb-1">Volumen: {{ hs.volumen_ml }} ml</p>
+                          <p class="mb-0">Precio: ${{ hs.precio }}</p>
+                        </div>
+
+                        <!-- Imagen a la derecha -->
+                        {% if hs.imagen %}
+                          <img src="{% static 'homesprays/homespray1.jpg' %}" alt="Home Spray 1"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% else %}
+                          <img src="{% static 'homesprays/homespray2.jpg' %}" alt="Home Spray 2"
+                               class="rounded shadow-sm"
+                               style="width:120px; height:120px; object-fit:cover; border-radius:10px;">
+                        {% endif %}
                       </div>
                     </div>
                   </div>

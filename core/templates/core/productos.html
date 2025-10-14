@@ -12,6 +12,9 @@
     {% for vela in velas %}
       <div class="col">
         <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          {% if vela.imagen %}
+            <img src="{{ vela.imagen.url }}" class="card-img-top" alt="{{ vela.nombre }}">
+          {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ vela.nombre }}</h5>
             <p class="card-text">Aroma: {{ vela.aroma }}</p>
@@ -30,6 +33,9 @@
     {% for difusor in difusores %}
       <div class="col">
         <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          {% if difusor.imagen %}
+            <img src="{{ difusor.imagen.url }}" class="card-img-top" alt="{{ difusor.nombre }}">
+          {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ difusor.nombre }}</h5>
             <p class="card-text">Duración: {{ difusor.duracion_horas }} hs</p>
@@ -48,6 +54,9 @@
     {% for hs in homesprays %}
       <div class="col">
         <div class="card shadow-sm h-100" style="background-color: #f5f5dc;">
+          {% if hs.imagen %}
+            <img src="{{ hs.imagen.url }}" class="card-img-top" alt="{{ hs.nombre }}">
+          {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ hs.nombre }}</h5>
             <p class="card-text">Volumen: {{ hs.volumen_ml }} ml</p>
@@ -63,3 +72,4 @@
 </div>
 
 {% endblock %}
+

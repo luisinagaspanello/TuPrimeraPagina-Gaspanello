@@ -26,4 +26,4 @@ def registro(request):
             return redirect('login')  # Después del registro va a login, NO a productos
     else:
         form = UserCreationForm()
-    return render(request, 'core/registro.html', {'form': form})
+    return render(request, 'core/registro.html', {'form': form}) 

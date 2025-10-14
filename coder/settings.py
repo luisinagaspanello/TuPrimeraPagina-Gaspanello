@@ -133,3 +133,14 @@ LOGOUT_REDIRECT_URL = '/'
 
 # URL del login (para decoradores login_required)
 LOGIN_URL = '/core/login/'
+
+#para visualizar imagenes 
+
+#AUTH_USER_MODEL = "accounts.CustomUser"
+
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static", ]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
